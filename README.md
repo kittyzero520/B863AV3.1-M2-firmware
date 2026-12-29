@@ -1,4 +1,4 @@
-# B863AV3.1-M2（S905L3A）Android 14 ATV Mod 电源键直开关机固件（免费分享）
+# B863AV3.1-M2（S905L3AB / S905L3A-B）Android 14 ATV Mod 电源键直开关机固件（免费分享）
 
 ## 1. 适用机型与硬件规格
 
@@ -7,11 +7,12 @@
 | 项目 | 参数（包内/实测确认） |
 |---|---|
 | 目标机型 | B863AV3.1-M2（板型平台属性 `S905X2_S905L3A`） |
-| SoC | Amlogic S905L3A（G12A 平台，`amlogic, g12a`，DT 板型 `g12a_u212_2g`） |
+| SoC（目标实测板） | **Amlogic S905L3AB（即 S905L3A-B）**，属 **G12A 平台**（`amlogic, g12a`，DT 板型 `g12a_u212_2g`） |
+| 芯片实测特征 | 4×Cortex-A53（CPU part `0xd03` r0p4）@ 最高 1.8GHz；GPU **Mali-G31 单核**（`1 cores`，`core_mask=0x1`）；内置百兆以太网 PHY（`internal_phy`） |
 | 内存/DT | 多 DTB 包 `meson1.dtb` 共 4 份 FDT，根 compatible 均为 `amlogic, g12a` |
 | 用户态架构 | 32 位 `armeabi-v7a`（内核 ARM32，Linux 4.9.113） |
-| 系统 | phh Treble GSI Android 14（SDK 34，build `tdgsi_a64_ab:14/UQ1A.240205.004.B1`）+ 原厂 vendor（Amlogic Android 9 vendor 层） |
-| 支持的 CPU/SoC | **仅 Amlogic G12A 平台**：包内属性明确写出 `S905X2`、`S905L3A` 两个型号名（本固件实测目标板为 **S905L3A**） |
+| 系统 | phh Treble GSI Android 14（SDK 34，build `tdgsi_a64_ab:14/UQ1A.240205.004.B1`）+ vendor（底包 vendor 为 Sicha `S905X2_S905L3A` 平台属性） |
+| 支持的 CPU/SoC | **Amlogic G12A 平台的 L3A 系列**：**S905L3AB（S905L3A-B，本固件实测目标板）与 S905L3A**（共用 `g12a_u212_2g` 设备树）。包内属性里的平台字符串是 `S905X2_S905L3A`，并非说芯片是 S905X2 |
 | 支持的 Wi-Fi | **仅紫光展锐 UWE5621 / UWE5621DS（1 款）**，SDIO 接口（`sprdwl_ng.ko` + `uwe5621_bsp_sdio.ko`），配套蓝牙 `sprdbt_tty.ko` |
 | 不支持/未确认的 Wi-Fi | 博通 BCM4358 仅有残留脚本引用、固件与下载工具缺失（未明确/不可用）；Realtek RTL88xx、MT76xx、AIC8800 等其它 Wi-Fi 芯片**未打包驱动，不支持** |
 | 板载有线网卡 | **1 个有线口**：Amlogic G12A 内置 DWMAC MAC + 内置 PHY（`internal_phy` 已启用） |
@@ -174,7 +175,8 @@ python3 firmware/v1/build_flash.py \
 | 结论 | 具体内容 | 依据 |
 |---|---|---|
 | **整机支持的平台** | **1 个平台：Amlogic G12A**（`amlogic, g12a`） | `meson1.dtb` 全部 4 份 DTB 根节点只绑定 `amlogic, g12a`，板型 `g12a_u212_2g` |
-| **包内明确写出的 SoC 型号名** | **2 个：`S905X2`、`S905L3A`**（本固件实机为 S905L3A） | `vendor/build.prop`：`ro.board.platform=S905X2_S905L3A`、`ro.product.board=S905X2_S905L3A` |
+| **目标实测芯片型号** | **S905L3AB（S905L3A-B）**；同平台同 DT 兼容 **S905L3A**（即 L3A / L3AB 系列共用固件） | 实测 4×A53 @1.8GHz + 单核 Mali-G31 + 内置百兆 PHY；原厂同机型参考包 `S905L3AB通刷包.img` 内属性 `ro.build.id=B863AV3.1-M2`（移动 CMNET 定制） |
+| **为什么属性显示 S905X2_S905L3A** | `vendor/build.prop` 写的是平台代号 `S905X2_S905L3A`（Mod 底包 vendor 来自 Sicha），不是具体芯片丝印 | `ro.board.platform=S905X2_S905L3A`、`ro.product.board=S905X2_S905L3A` |
 | **不支持** | 其它平台 SoC（如 S905X3、S905X4、S912 及非 Amlogic 芯片） | 无对应 DTB，内核中的其它平台时钟/pinctrl 兼容串只是通用代码，不代表支持 |
 
 ### 8.2 Wi-Fi 网卡
