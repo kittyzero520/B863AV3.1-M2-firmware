@@ -1,0 +1,31 @@
+# Large images / binary partitions (firmware .img is published via GitHub Release assets)
+*.img
+*.PARTITION
+*.ext4
+*.raw
+*.simg
+*.usb
+*.USB
+*.uboot
+*.UBOOT
+*.dtb
+*.idsig
+*.7z
+*.7z.0*
+
+# Build intermediates & extracted stock files
+work/
+extracted/
+repack/
+boot_tmp/
+atv_base/
+
+# Private keys & local data
+ssh_keys/
+.workbuddy/
+.DS_Store
+
+# Root boot-logo / boot-animation design previews (kept locally, not part of firmware repo)
+/*.png
+/*.gif
+/*.miora
