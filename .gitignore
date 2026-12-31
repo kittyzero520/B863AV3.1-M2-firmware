@@ -29,3 +29,9 @@ ssh_keys/
 /*.png
 /*.gif
 /*.miora
+
+# Local-only backups and flashing diagnostics (contain GB-scale images)
+backup_enshan_150/
+recovery_windows/
+
+*.img.sha256
